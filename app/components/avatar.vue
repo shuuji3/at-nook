@@ -7,6 +7,7 @@ withDefaults(
     viewable?: boolean
   }>(),
   {
+    src: undefined,
     size: 44,
     viewable: true,
   },
@@ -28,7 +29,7 @@ withDefaults(
     class="avatar-print"
     :style="{ '--avatar-default': `${size}px` }"
   >
-    <img class="avatar" :src="src" alt="" loading="lazy" decoding="async" />
+    <img class="avatar" :src="src" alt="" loading="lazy" decoding="async" >
   </span>
   <Photo
     v-else

@@ -79,7 +79,7 @@ const sameDay = computed(() => {
       alt=""
       loading="lazy"
       decoding="async"
-    />
+    >
   </a>
 
   <blockquote

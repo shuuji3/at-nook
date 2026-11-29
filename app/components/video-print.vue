@@ -88,7 +88,7 @@ watch([playing, () => props.playlist], ([isPlaying, pl]) => {
             :height="height"
             loading="lazy"
             decoding="async"
-          />
+          >
           <span v-if="playlist" class="photo-play-mark" aria-hidden="true">▶</span>
         </button>
       </template>

@@ -119,7 +119,7 @@ function onInput(event: Event) {
 
       <div class="cover-face">
         <h1 class="cover-title">
-          <img class="cover-title-icon" src="/favicon.svg" alt="" aria-hidden="true" />
+          <img class="cover-title-icon" src="/favicon.svg" alt="" aria-hidden="true" >
           <span>at-nook<sup class="cover-sup">α</sup></span>
         </h1>
 
@@ -143,7 +143,7 @@ function onInput(event: Event) {
               :value="inputText"
               @input="onInput"
               @keydown="onKeyDown"
-            />
+            >
           </div>
 
           <ul
@@ -182,7 +182,7 @@ function onInput(event: Event) {
           </p>
         </div>
 
-        <p class="cover-note" v-if="error || loginFailed">
+        <p v-if="error || loginFailed" class="cover-note">
           {{ error ?? (loginFailed ? 'sign-in did not finish. try again.' : '') }}
         </p>
 

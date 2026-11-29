@@ -3,7 +3,7 @@ const { session, ready } = useSession()
 </script>
 
 <template>
-  <div v-if="!ready"></div>
+  <div v-if="!ready" />
   <div v-else-if="!session">
     <section class="shelf-gate">
       <h1 class="shelf-gate-title">
