@@ -74,7 +74,11 @@ const bookshelves = computed<Bookshelf[]>(() => [
   })),
   ...starterPackBookshelves.value.map((pack) => {
     const record = pack.record as AppBskyGraphStarterpack.Main
-    return { id: record.list, label: record.name, count: starterPackCounts.data.value?.get(record.list) }
+    return {
+      id: record.list,
+      label: record.name,
+      count: starterPackCounts.data.value?.get(record.list),
+    }
   }),
 ])
 

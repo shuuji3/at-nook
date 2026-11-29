@@ -39,7 +39,8 @@ const build = version
           rel="noopener noreferrer"
           aria-label="view this commit"
           title="view this commit"
-        >{{ build }}</a>
+          >{{ build }}</a
+        >
         <template v-else>{{ build }}</template>
       </span>
     </span>
