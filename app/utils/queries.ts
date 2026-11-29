@@ -77,6 +77,44 @@ export function listsQuery(did: MaybeRefOrGetter<string>) {
   })
 }
 
+export function starterPacksQuery(actor: MaybeRefOrGetter<string>) {
+  return infiniteQueryOptions({
+    queryKey: keyed('starterPacks', actor),
+    queryFn: ({ pageParam }) =>
+      ok(
+        getClient().get('app.bsky.graph.getActorStarterPacks', {
+          params: { actor: toValue(actor) as ActorIdentifier, limit: 50, cursor: pageParam },
+        }),
+      ),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.cursor,
+    staleTime: FIVE_MINUTES,
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function starterPackListCountsQuery(lists: MaybeRefOrGetter<string[]>) {
+  return queryOptions({
+    queryKey: computed(() => ['starterPackCounts', toValue(lists).join('\n')]),
+    queryFn: async () => {
+      const uris = toValue(lists)
+      const results = await Promise.all(
+        uris.map(async (uri) => {
+          const result = await ok(
+            getClient().get('app.bsky.graph.getList', {
+              params: { list: uri as ResourceUri, limit: 1 },
+            }),
+          ).catch(() => null)
+          return { uri, count: result?.list.listItemCount ?? 0 }
+        }),
+      )
+      return new Map(results.map((entry) => [entry.uri, entry.count]))
+    },
+    staleTime: FIVE_MINUTES,
+    placeholderData: keepPreviousData,
+  })
+}
+
 export function listQuery(uri: MaybeRefOrGetter<string>) {
   return infiniteQueryOptions({
     queryKey: keyed('list', uri),

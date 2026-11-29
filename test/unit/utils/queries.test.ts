@@ -6,6 +6,7 @@ import {
   listQuery,
   listsQuery,
   profileQuery,
+  starterPacksQuery,
   tagQuery,
 } from '../../../app/utils/queries'
 
@@ -24,6 +25,7 @@ describe('query options', () => {
     expect(keyOf(profileQuery('bsky.app'))).toEqual(['profile', 'bsky.app'])
     expect(keyOf(followsQuery('did:plc:a'))).toEqual(['follows', 'did:plc:a'])
     expect(keyOf(listsQuery('did:plc:a'))).toEqual(['lists', 'did:plc:a'])
+    expect(keyOf(starterPacksQuery('did:plc:a'))).toEqual(['starterPacks', 'did:plc:a'])
     expect(keyOf(listQuery('at://x'))).toEqual(['list', 'at://x'])
     expect(keyOf(authorFeedQuery('bsky.app'))).toEqual(['authorFeed', 'bsky.app'])
     expect(keyOf(tagQuery('diary'))).toEqual(['tag', 'diary'])
@@ -31,6 +33,7 @@ describe('query options', () => {
 
   it('uses undefined as the first page param', () => {
     expect(firstPageParamOf(followsQuery('did:plc:a'))).toBeUndefined()
+    expect(firstPageParamOf(starterPacksQuery('did:plc:a'))).toBeUndefined()
     expect(firstPageParamOf(authorFeedQuery('bsky.app'))).toBeUndefined()
   })
 

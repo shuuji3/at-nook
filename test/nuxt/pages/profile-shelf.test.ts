@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   profileQuery: vi.fn(),
   followsQuery: vi.fn(),
   listsQuery: vi.fn(),
+  starterPacksQuery: vi.fn(),
+  starterPackListCountsQuery: vi.fn(),
   listQuery: vi.fn(),
 }))
 
@@ -18,6 +20,8 @@ mockNuxtImport('useSession', () => () => ({
 mockNuxtImport('profileQuery', () => mocks.profileQuery)
 mockNuxtImport('followsQuery', () => mocks.followsQuery)
 mockNuxtImport('listsQuery', () => mocks.listsQuery)
+mockNuxtImport('starterPacksQuery', () => mocks.starterPacksQuery)
+mockNuxtImport('starterPackListCountsQuery', () => mocks.starterPackListCountsQuery)
 mockNuxtImport('listQuery', () => mocks.listQuery)
 
 import { renderWithProviders } from '../../utils/render'
@@ -43,6 +47,11 @@ beforeEach(() => {
     }),
   )
   mocks.listsQuery.mockReturnValue(page('lists', { lists: [] }))
+  mocks.starterPacksQuery.mockReturnValue(page('starterPacks', { starterPacks: [] }))
+  mocks.starterPackListCountsQuery.mockReturnValue({
+    queryKey: ['packCounts'],
+    queryFn: async () => new Map(),
+  })
   mocks.listQuery.mockReturnValue(page('list', { list: { name: 'list' }, items: [] }))
 })
 

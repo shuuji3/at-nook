@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AppBskyGraphStarterpack } from '@atcute/bluesky'
 import { useInfiniteQuery, useQuery } from '@tanstack/vue-query'
 import type { Group } from '~/components/group-sidebar.vue'
 import { PUBLIC_SHELF_DID } from '~/utils/endpoints'
@@ -29,6 +30,22 @@ const lists = useInfiniteQuery({
   enabled: () => Boolean(shelfActor.value),
 })
 
+const starterPacks = useInfiniteQuery({
+  ...starterPacksQuery(() => shelfActor.value),
+  enabled: () => Boolean(shelfActor.value),
+})
+
+const starterPackGroups = computed(
+  () => starterPacks.data.value?.pages.flatMap((page) => page.starterPacks) ?? [],
+)
+const packListUris = computed(() =>
+  starterPackGroups.value.map((pack) => (pack.record as AppBskyGraphStarterpack.Main).list),
+)
+const starterPackCounts = useQuery({
+  ...starterPackListCountsQuery(packListUris),
+  enabled: () => Boolean(packListUris.value.length),
+})
+
 const listUri = computed(() => (selected.value === FOLLOWING ? '' : selected.value))
 
 const list = useInfiniteQuery({
@@ -55,6 +72,10 @@ const groups = computed<Group[]>(() => [
     label: entry.name,
     count: entry.listItemCount,
   })),
+  ...starterPackGroups.value.map((pack) => {
+    const record = pack.record as AppBskyGraphStarterpack.Main
+    return { id: record.list, label: record.name, count: starterPackCounts.data.value?.get(record.list) }
+  }),
 ])
 
 const activeIsPending = computed(() => {

@@ -2,11 +2,14 @@ import { screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Ref } from 'vue'
 
 const mocks = vi.hoisted(() => ({
   profileQuery: vi.fn(),
   followsQuery: vi.fn(),
   listsQuery: vi.fn(),
+  starterPacksQuery: vi.fn(),
+  starterPackListCountsQuery: vi.fn(),
   listQuery: vi.fn(),
 }))
 
@@ -27,6 +30,8 @@ mockNuxtImport('useSession', () => () => ({
 mockNuxtImport('profileQuery', () => mocks.profileQuery)
 mockNuxtImport('followsQuery', () => mocks.followsQuery)
 mockNuxtImport('listsQuery', () => mocks.listsQuery)
+mockNuxtImport('starterPacksQuery', () => mocks.starterPacksQuery)
+mockNuxtImport('starterPackListCountsQuery', () => mocks.starterPackListCountsQuery)
 mockNuxtImport('listQuery', () => mocks.listQuery)
 
 import { renderWithProviders } from '../../utils/render'
@@ -59,6 +64,21 @@ beforeEach(() => {
       ],
     }),
   )
+  mocks.starterPacksQuery.mockReturnValue(
+    page('starterPacks', {
+      starterPacks: [
+        {
+          uri: 'at://did:plc:me/app.bsky.graph.starterpack/pack1',
+          record: { name: 'core pack', list: 'at://did:plc:me/app.bsky.graph.list/core' },
+          joinedAllTimeCount: 5,
+        },
+      ],
+    }),
+  )
+  mocks.starterPackListCountsQuery.mockReturnValue({
+    queryKey: ['packCounts'],
+    queryFn: async () => new Map([['at://did:plc:me/app.bsky.graph.list/core', 29]]),
+  })
   mocks.listQuery.mockReturnValue(
     page('list', {
       list: { name: 'for me', listItemCount: 1 },
@@ -73,6 +93,33 @@ describe('shelf', () => {
 
     expect(await screen.findByRole('button', { name: /following/ })).toBeTruthy()
     expect(await screen.findByRole('button', { name: /for me/ })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: /core pack/ })).toBeTruthy()
+  })
+
+  it('shows the pack badge count from its inner list, not join popularity', async () => {
+    await renderWithProviders(Shelf)
+
+    // 29 comes from the inner list's listItemCount; joinedAllTimeCount is 5
+    expect(await screen.findByText('29')).toBeTruthy()
+  })
+
+  it('swaps to a starter pack group and its inner list', async () => {
+    const user = userEvent.setup()
+    mocks.listQuery.mockReturnValue(
+      page('list', {
+        list: { name: 'core pack', listItemCount: 29 },
+        items: [{ subject: { did: 'did:plc:c', handle: 'carol.test', displayName: 'Carol' } }],
+      }),
+    )
+
+    await renderWithProviders(Shelf)
+
+    await user.click(await screen.findByRole('button', { name: /core pack/ }))
+
+    expect(await screen.findByText('Carol')).toBeTruthy()
+    expect(screen.queryByText('Alice')).toBeNull()
+    const [selected] = mocks.listQuery.mock.calls[0] as [Ref<string>]
+    expect(selected.value).toBe('at://did:plc:me/app.bsky.graph.list/core')
   })
 
   it('opens the following group by default', async () => {
