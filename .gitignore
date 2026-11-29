@@ -34,3 +34,6 @@ public/oauth-client-metadata.json
 
 # allow mise
 !mise.toml
+
+# Vite+ generated hook dispatcher (project hooks under .vite-hooks stay tracked)
+/.vite-hooks/_
