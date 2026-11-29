@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AppBskyGraphStarterpack } from '@atcute/bluesky'
 import { useInfiniteQuery, useQuery } from '@tanstack/vue-query'
-import type { Group } from '~/components/group-sidebar.vue'
+import type { Bookshelf } from '~/components/bookshelf-sidebar.vue'
 import { PUBLIC_SHELF_DID } from '~/utils/endpoints'
 
 const FOLLOWING = 'following'
@@ -35,11 +35,11 @@ const starterPacks = useInfiniteQuery({
   enabled: () => Boolean(shelfActor.value),
 })
 
-const starterPackGroups = computed(
+const starterPackBookshelves = computed(
   () => starterPacks.data.value?.pages.flatMap((page) => page.starterPacks) ?? [],
 )
 const packListUris = computed(() =>
-  starterPackGroups.value.map((pack) => (pack.record as AppBskyGraphStarterpack.Main).list),
+  starterPackBookshelves.value.map((pack) => (pack.record as AppBskyGraphStarterpack.Main).list),
 )
 const starterPackCounts = useQuery({
   ...starterPackListCountsQuery(packListUris),
@@ -65,14 +65,14 @@ const people = computed(() => (curating.value ? members.value : followsPeople.va
 
 const curationLists = computed(() => lists.data.value?.pages.flatMap((page) => page.lists) ?? [])
 
-const groups = computed<Group[]>(() => [
+const bookshelves = computed<Bookshelf[]>(() => [
   { id: FOLLOWING, label: 'following' },
   ...curationLists.value.map((entry: { uri: string; name: string; listItemCount?: number }) => ({
     id: entry.uri,
     label: entry.name,
     count: entry.listItemCount,
   })),
-  ...starterPackGroups.value.map((pack) => {
+  ...starterPackBookshelves.value.map((pack) => {
     const record = pack.record as AppBskyGraphStarterpack.Main
     return { id: record.list, label: record.name, count: starterPackCounts.data.value?.get(record.list) }
   }),
@@ -129,7 +129,7 @@ function setSelected(id: string) {
         </span>
       </div>
 
-      <GroupSidebar :groups="groups" :selected="selected" @select="setSelected" />
+      <BookshelfSidebar :bookshelves="bookshelves" :selected="selected" @select="setSelected" />
 
       <div class="shelf-page">
         <div class="shelf-frame">

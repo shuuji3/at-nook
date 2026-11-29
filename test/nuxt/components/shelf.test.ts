@@ -88,7 +88,7 @@ beforeEach(() => {
 })
 
 describe('shelf', () => {
-  it('shows the following group and every list as groups', async () => {
+  it('shows the following bookshelf and every list as bookshelves', async () => {
     await renderWithProviders(Shelf)
 
     expect(await screen.findByRole('button', { name: /following/ })).toBeTruthy()
@@ -103,7 +103,7 @@ describe('shelf', () => {
     expect(await screen.findByText('29')).toBeTruthy()
   })
 
-  it('swaps to a starter pack group and its inner list', async () => {
+  it('swaps to a starter pack bookshelf and its inner list', async () => {
     const user = userEvent.setup()
     mocks.listQuery.mockReturnValue(
       page('list', {
@@ -122,13 +122,13 @@ describe('shelf', () => {
     expect(selected.value).toBe('at://did:plc:me/app.bsky.graph.list/core')
   })
 
-  it('opens the following group by default', async () => {
+  it('opens the following bookshelf by default', async () => {
     await renderWithProviders(Shelf)
 
     expect(await screen.findByText('Alice')).toBeTruthy()
   })
 
-  it('swaps the people when another group is chosen', async () => {
+  it('swaps the people when another bookshelf is chosen', async () => {
     const user = userEvent.setup()
     await renderWithProviders(Shelf)
 

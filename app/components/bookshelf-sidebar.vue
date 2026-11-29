@@ -1,5 +1,5 @@
 <script lang="ts">
-export interface Group {
+export interface Bookshelf {
   id: string
   label: string
   count?: number
@@ -8,7 +8,7 @@ export interface Group {
 
 <script setup lang="ts">
 defineProps<{
-  groups: Group[]
+  bookshelves: Bookshelf[]
   selected: string
 }>()
 
@@ -18,30 +18,30 @@ defineEmits<{
 </script>
 
 <template>
-  <nav class="groups" aria-label="groups">
+  <nav class="bookshelves" aria-label="bookshelves">
     <button
-      v-for="group in groups"
-      :key="group.id"
-      class="group-row"
+      v-for="bookshelf in bookshelves"
+      :key="bookshelf.id"
+      class="bookshelf-row"
       type="button"
-      :aria-current="selected === group.id ? 'page' : undefined"
-      @click="$emit('select', group.id)"
+      :aria-current="selected === bookshelf.id ? 'page' : undefined"
+      @click="$emit('select', bookshelf.id)"
     >
-      <span class="group-label">{{ group.label }}</span>
-      <span v-if="group.count != null" class="group-count">{{ `${group.count}` }}</span>
+      <span class="bookshelf-label">{{ bookshelf.label }}</span>
+      <span v-if="bookshelf.count != null" class="bookshelf-count">{{ `${bookshelf.count}` }}</span>
     </button>
   </nav>
 </template>
 
 <style scoped>
-.groups {
+.bookshelves {
   display: flex;
   flex-direction: column;
   gap: 2px;
   align-content: start;
 }
 
-.group-row {
+.bookshelf-row {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -56,17 +56,17 @@ defineEmits<{
   cursor: pointer;
 }
 
-.group-row[aria-current='page'] {
+.bookshelf-row[aria-current='page'] {
   background: rgba(43, 58, 85, 0.1);
 }
 
-.group-count {
+.bookshelf-count {
   color: var(--ink-soft);
   font-size: 16px;
 }
 
 @media (max-width: 900px) {
-  .groups {
+  .bookshelves {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 6px 8px;
