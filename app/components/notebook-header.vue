@@ -17,7 +17,7 @@ const descriptionFacets = computed(
 <template>
   <header class="notebook-header">
     <div ref="bannerRef" class="header-banner" :style="{ '--cover-hue': coverHue(profile.did) }">
-      <img v-if="profile.banner" :src="profile.banner" alt="" >
+      <img v-if="profile.banner" :src="profile.banner" alt="" />
     </div>
 
     <div class="header-face">

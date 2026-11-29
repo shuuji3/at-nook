@@ -427,7 +427,7 @@ watch(phase, async (newPhase) => {
         :height="height"
         loading="lazy"
         decoding="async"
-      >
+      />
     </button>
     <figcaption v-if="caption" class="photo-caption">
       <span class="photo-caption-text">{{ caption }}</span>
@@ -444,7 +444,7 @@ watch(phase, async (newPhase) => {
         :style="{ '--tilt': `${tilt}deg` }"
         data-photo="viewer"
       >
-        <img class="photo-image pv-image" :src="src" :alt="alt" :width="width" :height="height" >
+        <img class="photo-image pv-image" :src="src" :alt="alt" :width="width" :height="height" />
         <figcaption v-if="caption" class="photo-caption photo-caption-stacked">
           <span class="photo-caption-text photo-caption-page">{{ caption }}</span>
           <span class="photo-caption-text photo-caption-viewer">{{ caption }}</span>
