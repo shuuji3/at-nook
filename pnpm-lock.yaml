@@ -171,7 +171,7 @@ importers:
         version: 4.0.26(@atcute/lexicons@2.1.1)
       '@atcute/bluesky-richtext-segmenter':
         specifier: ^3.0.2
-        version: 3.0.2
+        version: 3.0.3
       '@atcute/client':
         specifier: ^5.1.2
         version: 5.1.2(@atcute/lexicons@2.1.1)(typescript@5.9.3)
@@ -283,8 +283,8 @@ packages:
     peerDependencies:
       '@atcute/lexicons': ^2.0.0
 
-  '@atcute/bluesky-richtext-segmenter@3.0.2':
-    resolution: {integrity: sha512-LXsUuElLQ/gQe2g04SzgTeEbSwhcnmswioGdneve8e3vE+FU353EjuEVIsnA/H5rnGeLswLdrua7Io1twezynA==}
+  '@atcute/bluesky-richtext-segmenter@3.0.3':
+    resolution: {integrity: sha512-5lIHFDBaPfvs4zrR5FQOIfwlF2RY6AuT6nMExhzGtODmZSA2MvQvQ4L40cN+Pxpnm5SvRfPumTF8nihvYj1+uQ==}
 
   '@atcute/bluesky@4.0.26':
     resolution: {integrity: sha512-/IqZX1IX0VpVyulA9ELeQjUW9UcI6ydc+XoJPsIE8bzWtQGEceVvdxO8TRdrl+OuuPppnNrsaNwd/rFlVI8V8g==}
@@ -5986,7 +5986,7 @@ snapshots:
     dependencies:
       '@atcute/lexicons': 2.1.1
 
-  '@atcute/bluesky-richtext-segmenter@3.0.2': {}
+  '@atcute/bluesky-richtext-segmenter@3.0.3': {}
 
   '@atcute/bluesky@4.0.26(@atcute/lexicons@2.1.1)':
     dependencies:
